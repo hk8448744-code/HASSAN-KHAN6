@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Loop Exercises</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .exercise {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        input {
+            padding: 5px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .output {
+            margin-top: 10px;
+            background: #f4f4f4;
+            padding: 10px;
+            white-space: pre-line;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>JavaScript For Loop Exercises</h1>
+
+    <!-- Exercise 1 -->
+    <div class="exercise">
+        <h2>Exercise 1 – Multiplication Table</h2>
+
+        <input type="number" id="tableNum" placeholder="Table Number">
+        <input type="number" id="tableTimes" placeholder="Number of Times">
+
+        <button onclick="showTable()">Show Table</button>
+
+        <div id="tableOutput" class="output"></div>
+    </div>
+
+    <!-- Exercise 2 -->
+    <div class="exercise">
+        <h2>Exercise 2 – Even Numbers</h2>
+
+        <input type="number" id="evenNum" placeholder="Enter Number">
+
+        <button onclick="showEven()">Show Even Numbers</button>
+
+        <div id="evenOutput" class="output"></div>
+    </div>
+
+    <!-- Exercise 3 -->
+    <div class="exercise">
+        <h2>Exercise 3 – Countdown</h2>
+
+        <input type="number" id="countNum" placeholder="Enter Number">
+
+        <button onclick="countDown()">Start Countdown</button>
+
+        <div id="countOutput" class="output"></div>
+    </div>
+
+    <!-- Exercise 4 -->
+    <div class="exercise">
+        <h2>Exercise 4 – Sum of Numbers</h2>
+
+        <input type="number" id="sumNum" placeholder="Enter Number">
+
+        <button onclick="findSum()">Calculate Sum</button>
+
+        <div id="sumOutput" class="output"></div>
+    </div>
+
+    <!-- Exercise 5 -->
+    <div class="exercise">
+        <h2>Exercise 5 – Number Pattern</h2>
+
+        <input type="number" id="patternNum" placeholder="Enter Number">
+
+        <button onclick="showPattern()">Show Pattern</button>
+
+        <div id="patternOutput" class="output"></div>
+    </div>
+
+    <script>
+
+        // Exercise 1
+        function showTable() {
+
+            let number = Number(document.getElementById("tableNum").value);
+            let times = Number(document.getElementById("tableTimes").value);
+
+            let output = "";
+
+            for (let i = 1; i <= times; i++) {
+                output += number + " x " + i + " = " + (number * i) + "\n";
+            }
+
+            document.getElementById("tableOutput").innerText = output;
+        }
+
+        // Exercise 2
+        function showEven() {
+
+            let number = Number(document.getElementById("evenNum").value);
+
+            let output = "";
+
+            for (let i = 2; i <= number; i += 2) {
+                output += i + " ";
+            }
+
+            document.getElementById("evenOutput").innerText = output;
+        }
+
+        // Exercise 3
+        function countDown() {
+
+            let number = Number(document.getElementById("countNum").value);
+
+            let output = "";
+
+            for (let i = number; i >= 1; i--) {
+                output += i + "\n";
+            }
+
+            document.getElementById("countOutput").innerText = output;
+        }
+
+        // Exercise 4
+        function findSum() {
+
+            let number = Number(document.getElementById("sumNum").value);
+
+            let sum = 0;
+
+            for (let i = 1; i <= number; i++) {
+                sum += i;
+            }
+
+            document.getElementById("sumOutput").innerHTML =
+                "Sum from 1 to " + number + " = <b>" + sum + "</b>";
+        }
+
+        // Exercise 5
+        function showPattern() {
+
+            let number = Number(document.getElementById("patternNum").value);
+
+            let output = "";
+
+            for (let i = 1; i <= number; i++) {
+
+                for (let j = 1; j <= i; j++) {
+                    output += j;
+                }
+
+                output += "\n";
+            }
+
+            document.getElementById("patternOutput").innerText = output;
+        }
+
+    </script>
+
+</body>
+
+</html>
